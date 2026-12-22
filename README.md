@@ -101,11 +101,11 @@ The project builds against the SPT 5.0.0 server DLLs in `SptRuntimePath` and the
 references of the game folder:
 
 ```bash
-python fika-fixes/packaging/build-release.py --out fika-fixes-<version>.zip --force
+python fika-fixes/packaging/build-release.py --out fika-fixes-<version>.zip --force --spt-client-path C:/SPT5.0.0
 ```
 
 * Server: `dotnet build fika-fixes/FikaFixes.csproj -c Release`
-  (`SptRuntimePath` defaults to the author's local SPT folder; override with `-p:SptRuntimePath=...`).
+  (`SptRuntimePath` defaults to `C:\SPT5.0.0\SPT_Runtime`; override with `-p:SptRuntimePath=...`).
 * Client: `dotnet build FikaFixes.Client/FikaFixes.Client.csproj -c Release -p:SPTClientPath=...`
 
 Bump the version in `fika-fixes/src/FikaFixesMetadata.cs`, `FikaFixes.Client/Plugin.cs` and

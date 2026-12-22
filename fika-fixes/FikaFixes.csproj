@@ -12,7 +12,7 @@
         <LangVersion>default</LangVersion>
         <AssemblyName>FikaFixes</AssemblyName>
         <!-- The SPT 5.0.0 server this mod is built against. Override with -p:SptRuntimePath=... -->
-        <SptRuntimePath Condition="'$(SptRuntimePath)' == ''">C:\Users\Grady\Downloads\SPTarkov-5.0.0\SPT_Runtime</SptRuntimePath>
+        <SptRuntimePath Condition="'$(SptRuntimePath)' == ''">C:\SPT5.0.0\SPT_Runtime</SptRuntimePath>
     </PropertyGroup>
 
     <ItemGroup>

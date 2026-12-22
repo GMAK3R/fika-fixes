@@ -30,7 +30,7 @@ PACKAGING = os.path.dirname(os.path.abspath(__file__))
 SERVER = os.path.dirname(PACKAGING)          # fika-fixes/
 WORKSPACE = os.path.dirname(SERVER)          # workspace root
 CLIENT = os.path.join(WORKSPACE, "FikaFixes.Client")
-DEFAULT_SPT_CLIENT_PATH = r"C:\Users\Grady\Downloads\SPTarkov-5.0.0"
+DEFAULT_SPT_CLIENT_PATH = r"C:\SPT5.0.0"
 
 CLIENT_DLL = os.path.join(CLIENT, "bin", "Release", "FikaFixes.dll")
 SERVER_DLL = os.path.join(SERVER, "bin", "Release", "FikaFixes", "FikaFixes.dll")
