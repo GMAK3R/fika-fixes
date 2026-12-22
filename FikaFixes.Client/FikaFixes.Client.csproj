@@ -1,0 +1,133 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>FikaFixes</AssemblyName>
+    <RootNamespace>FikaFixes</RootNamespace>
+    <Version>3.0.14</Version>
+    <Product>FikaFixes</Product>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!--
+    Point SPTClientPath at your SPT install folder (the one that contains BepInEx), either here
+    or on the command line:
+      dotnet build -c Release -p:SPTClientPath="C:\path\to\SPT"
+  -->
+  <PropertyGroup>
+    <SPTClientPath Condition="'$(SPTClientPath)' == ''"></SPTClientPath>
+    <CoreRefsDir>$(SPTClientPath)\BepInEx\core</CoreRefsDir>
+    <InteropRefsDir>$(SPTClientPath)\BepInEx\interop</InteropRefsDir>
+    <!-- Il2CppInterop.Runtime/Common sit in core on current SPT builds (BepInEx 6.0.0-be.7xx),
+         in interop on older ones - use whichever folder actually has them -->
+    <InteropRuntimeRefsDir Condition="Exists('$(InteropRefsDir)\Il2CppInterop.Runtime.dll')">$(InteropRefsDir)</InteropRuntimeRefsDir>
+    <InteropRuntimeRefsDir Condition="'$(InteropRuntimeRefsDir)' == ''">$(CoreRefsDir)</InteropRuntimeRefsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(CoreRefsDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(CoreRefsDir)\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(CoreRefsDir)\BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.Common">
+      <HintPath>$(CoreRefsDir)\BepInEx.Unity.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(InteropRefsDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Result<> (returned by the session's quest calls, e.g. SendQuestComplete) lives here -->
+    <Reference Include="Comfort">
+      <HintPath>$(InteropRefsDir)\Comfort.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- PreloaderUI's base class (MonoBehaviourSingleton) lives here - the bottom-label fix patches it. -->
+    <Reference Include="CoreServices">
+      <HintPath>$(InteropRefsDir)\CoreServices.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- The corner version label's rendered text is read from its TMP labels - the label fix needs TMPro (+ its UI base). -->
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(InteropRefsDir)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(InteropRefsDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- GUIStyle's FontStyle / TextAnchor - the password prompt's card is drawn with them. -->
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(InteropRefsDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(InteropRefsDir)\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(InteropRuntimeRefsDir)\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Common">
+      <HintPath>$(InteropRuntimeRefsDir)\Il2CppInterop.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Diz.Binding">
+      <HintPath>$(InteropRefsDir)\Diz.Binding.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ItemComponent.Types">
+      <HintPath>$(InteropRefsDir)\ItemComponent.Types.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ItemTemplate.Types">
+      <HintPath>$(InteropRefsDir)\ItemTemplate.Types.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppSystem">
+      <HintPath>$(InteropRefsDir)\Il2CppSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppSystem.Core">
+      <HintPath>$(InteropRefsDir)\Il2CppSystem.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Sirenix.Serialization">
+      <HintPath>$(InteropRefsDir)\Sirenix.Serialization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Sirenix.Utilities">
+      <HintPath>$(InteropRefsDir)\Sirenix.Utilities.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(InteropRefsDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(InteropRefsDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(InteropRefsDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- GUI / GUIStyle / GUIUtility - the F12 dropdown fix draws its list itself. -->
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(InteropRefsDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

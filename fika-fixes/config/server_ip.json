@@ -1,0 +1,7 @@
+// server_ip.json - "Address" is the gate: which client address may use the password system.
+// Keep it 0.0.0.0 (any address) on a server people connect to from elsewhere.
+{
+  "Address": "https://0.0.0.0:6969",
+  "Connect": "https://127.0.0.1:6969",
+  "GameFolder": "C:/SPT"
+}

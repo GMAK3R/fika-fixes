@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>FikaFixes</RootNamespace>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <OutputType>Library</OutputType>
+        <Version>3.0.0</Version>
+        <OutputPath>bin\$(Configuration)\$(ProjectName)\$(AssemblyName)\</OutputPath>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <LangVersion>default</LangVersion>
+        <AssemblyName>FikaFixes</AssemblyName>
+        <!-- The SPT 5.0.0 server this mod is built against. Override with -p:SptRuntimePath=... -->
+        <SptRuntimePath Condition="'$(SptRuntimePath)' == ''">C:\Users\Grady\Downloads\SPTarkov-5.0.0\SPT_Runtime</SptRuntimePath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="SPTarkov.Common">
+            <HintPath>$(SptRuntimePath)\SPTarkov.Common.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SPTarkov.DI">
+            <HintPath>$(SptRuntimePath)\SPTarkov.DI.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SPTarkov.Reflection">
+            <HintPath>$(SptRuntimePath)\SPTarkov.Reflection.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SPTarkov.Server.Core">
+            <HintPath>$(SptRuntimePath)\SPTarkov.Server.Core.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SPTarkov.Server.Assets">
+            <HintPath>$(SptRuntimePath)\SPTarkov.Server.Assets.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SPTarkov.Server.Web">
+            <HintPath>$(SptRuntimePath)\SPTarkov.Server.Web.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="0Harmony">
+            <HintPath>$(SptRuntimePath)\0Harmony.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="SemanticVersioning">
+            <HintPath>$(SptRuntimePath)\SemanticVersioning.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="ZLogger">
+            <HintPath>$(SptRuntimePath)\ZLogger.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="FastCloner">
+            <HintPath>$(SptRuntimePath)\FastCloner.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+
+    <PropertyGroup>
+        <ModsDirectoryPath>$(SPTPath)\user\mods\$(MSBuildProjectName)</ModsDirectoryPath>
+    </PropertyGroup>
+
+    <Target Name="CopyToSPT" AfterTargets="AfterBuild" Condition="'$(SPTPath)' != ''">
+        <Message Importance="high" Text="Copying mod to $(ModsDirectoryPath)" />
+        <ItemGroup>
+            <FilesToCopy Include="$(OutputPath)$(TargetName)$(TargetExt)" />
+            <FilesToCopy Include="$(OutputPath)$(TargetName).pdb" />
+            <ConfigFilesToCopy Include="config\**\*.json" />
+        </ItemGroup>
+        <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(ModsDirectoryPath)" ContinueOnError="false" />
+        <Copy SourceFiles="@(ConfigFilesToCopy)" DestinationFolder="$(ModsDirectoryPath)\config" ContinueOnError="false" />
+        <Message Text="Files copied" />
+    </Target>
+
+</Project>

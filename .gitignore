@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Packaged builds
+*.zip
+
+# Local machine configuration
+FikaFixes.Client/server_ip.json
+fika-fixes/config/webadmin_password.txt
